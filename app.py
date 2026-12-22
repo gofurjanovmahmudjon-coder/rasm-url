@@ -12,10 +12,11 @@ if yuklangan_rasm is not None:
     if st.button("Havola yaratish"):
         with st.spinner("Rasm yuklanmoqda, biroz kuting..."):
             try:
+                manzil = "https://catbox.moe" + "/user/api.php"
                 javob = requests.post(
-                    "https://catbox.moe",
+                    manzil,
                     data={"reqtype": "fileupload"},
-                    files={"fileToUpload": (yuklangan_rasm.name, yuklangan_rasm.getvalue())}
+                    files={"fileToUpload": ("rasm.jpg", yuklangan_rasm.getvalue(), yuklangan_rasm.type)}
                 )
                 
                 if javob.status_code == 200 and javob.text.startswith("https://"):
@@ -24,6 +25,7 @@ if yuklangan_rasm is not None:
                     st.code(tayyor_link)
                     st.markdown(f"[Havolani brauzerda ochib ko'rish]({tayyor_link})")
                 else:
-                    st.error("Rasmni yuklashda xatolik yuz berdi. Qayta urinib ko'ring.")
+                    st.error(f"Server javobi ({javob.status_code}): {javob.text}")
             except Exception as e:
                 st.error(f"Internet bilan bog'lanishda xatolik: {e}")
+
